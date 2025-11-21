@@ -1,70 +1,118 @@
-# Getting Started with Create React App
+🚀 React CDN Generator Widget
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A clean, modular, reusable chatbot-style widget built in React, featuring:
 
-## Available Scripts
+✔ Slide-in animated modal
+✔ Dark mode support
+✔ Name, Email, Project, Description fields
+✔ Secure CDN link generation (API + fallback)
+✔ Clipboard copy button
+✔ Error validation & edge case handling
+✔ CSS Modules (no Tailwind)
+✔ Fully tested with Jest + React Testing Library
+📂 Project Structure
+src/
+  App.jsx
+  App.module.css
+  App.test.js   <-- included tests
+  components/
+    BotWidget/
+      BotWidget.jsx
+      BotIcon.jsx
+      BotModal.jsx
+      UserForm.jsx
+      *.module.css
 
-In the project directory, you can run:
+🧪 Features
+🔹 Floating Chatbot Icon
 
-### `npm start`
+Opens a modal from bottom with a smooth slide-up animation.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+🔹 Dark Mode
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Toggle within modal; persists per session.
 
-### `npm test`
+🔹 Validated Form
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Fields:
 
-### `npm run build`
+Name (required)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Email (required)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Project Name (required)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Description (optional)
 
-### `npm run eject`
+🔹 Secure CDN Generation
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Uses backend API (POST /api/generate-cdn)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Falls back to UUID-based local CDN if API fails
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Shows error if needed
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+🔹 Copy to Clipboard
 
-## Learn More
+Uses navigator.clipboard
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Handles clipboard failures gracefully
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+🔹 Test Coverage
 
-### Code Splitting
+Included test cases for:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+UI rendering
 
-### Analyzing the Bundle Size
+Modal open/close
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Validation
 
-### Making a Progressive Web App
+Dark mode toggle
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+API success/failure
 
-### Advanced Configuration
+Copy button
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Clipboard failures
 
-### Deployment
+🛠 Installation
+npm install
+npm start
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+⚙ API Integration
 
-### `npm run build` fails to minify
+In BotWidget.jsx, the CDN request is:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+const res = await fetch("/api/generate-cdn", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(payload),
+});
+
+
+Response must be:
+
+{
+  "cdnUrl": "https://cdn.example.com/unique-id"
+}
+
+
+If API fails, a fallback CDN link is auto-generated:
+
+https://cdn.example.com/resource/<uuid>
+
+🧪 Running Tests
+npm test
+
+
+All tests are located in:
+
+src/App.test.js
+
+📦 Build
+npm run build
+
+🙌 Author
+
+Created with ❤️ for modularity, reusability, and production-style practices.
